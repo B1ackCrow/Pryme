@@ -16,7 +16,7 @@ struct PrimaryButton: View {
             Text(title)
                 .foregroundStyle(Color("PrymeDarkTextPrimary"))
                 .frame(maxWidth: .infinity)
-                .frame(height: 75)
+                .frame(height: 64)
                 .background(
                     Color("PrymePrimary")
                 )

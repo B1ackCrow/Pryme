@@ -31,6 +31,7 @@ struct ExercisesView: View {
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
         .background(Color("PrymeBackground"))
+        .toolbar(.hidden, for: .tabBar)
     }
 }
 

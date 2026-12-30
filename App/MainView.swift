@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 enum MainTab: Hashable {
     case home
@@ -15,6 +16,8 @@ enum MainTab: Hashable {
 
 struct MainView: View {
     @State private var selectedTab: MainTab = .home
+    
+    @Environment(\.modelContext) private var modelContext
     
     var body: some View {
         ZStack {
@@ -43,6 +46,14 @@ struct MainView: View {
             .tint(Color("PrymePrimary"))
             .toolbarBackground(.black, for: .tabBar)
             .toolbarBackground(.visible, for: .tabBar)
+        }
+        .task {
+            do {
+                try DefaultExercises.seedIfNeeded(in: modelContext.container)
+            } catch {
+                print("Failed to add default exercises: \(error)")
+            }
+            
         }
 
     

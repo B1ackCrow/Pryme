@@ -13,6 +13,7 @@ struct PrymeApp: App {
     var body: some Scene {
         WindowGroup {
             MainView()
+                .preferredColorScheme(.dark)
         }
         .modelContainer(for: Exercise.self)
     }

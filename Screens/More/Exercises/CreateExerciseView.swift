@@ -20,41 +20,58 @@ struct CreateExerciseView: View {
     
     var body: some View {
         Form {
-            Section("Exercise") {
-                TextField("Name", text: $name)
+            Text("New exercise")
+                .listTitleStyle()
+            
+            Section {
+                TextField("Exercise name", text: $name)
+                    .frame(minHeight: 52)
                     .textInputAutocapitalization(.words)
                     .autocorrectionDisabled()
-                
+                    .foregroundStyle(Color("PrymeTextPrimary"))
+            } header: {
+                Text("Name")
+            } footer: {
                 if nameAlreadyExists {
                     Text("Exercise with this name already exists")
-                        .font(.caption)
-                        .foregroundColor(.red)
+                        .foregroundStyle(.red)
                 }
             }
-            
+            .listRowBackground(Color("PrymeItem"))
+
             Section("Muscle group") {
-                Text(muscleGroup.rawValue)
+                Label(muscleGroup.rawValue, systemImage: "dumbbell")
+                    .frame(minHeight: 52)
+                    .foregroundStyle(Color("PrymeTextPrimary"))
             }
-            
-            Button("Save") {
-                let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
-                
+            .listRowBackground(Color("PrymeItem"))
+        }
+        .scrollContentBackground(.hidden)
+        .background(Color("PrymeBackground"))
+        .navigationBarTitleDisplayMode(.inline)
+        .safeAreaInset(edge: .bottom) {
+            PrimaryButton(title: "Create exercise") {
                 let exercise = Exercise(
-                    name: trimmedName,
+                    name: name.trimmingCharacters(in: .whitespacesAndNewlines),
                     muscleGroup: muscleGroup
                 )
-                
+
                 modelContext.insert(exercise)
                 dismiss()
-                
             }
-            .disabled(
-                name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
-                nameAlreadyExists
-            )
+            .font(.body.weight(.semibold))
+            .disabled(!canSave)
+            .opacity(canSave ? 1 : 0.4)
+            .padding(.horizontal, 20)
+            .padding(.top, 12)
+            .padding(.bottom, 16)
+            .background(Color("PrymeBackground"))
         }
-        .navigationTitle("New Exercise")
-        .navigationBarTitleDisplayMode(.inline)
+    }
+    
+    private var canSave: Bool {
+        !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+        !nameAlreadyExists
     }
     
     private var nameAlreadyExists: Bool {
